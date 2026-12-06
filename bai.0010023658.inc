@@ -27,6 +27,10 @@ r,,StoragereleaseClock,d.25 DHW demand enabled,,,,7100,,,yesno,,,hot water relea
 r,,PrimaryCircuitFlowRate,d.29 PrimaryCircuitFlowRate_DK,,,,FB00,,,uin100,,,primary circuit water flow rate
 r1,,PositionValveSet,d.35 Position TWV,,,,5400,,,UCH,,,"Position of diverter valve; 100 = DHW, 0 = heating, 40 = middle position"
 r1,,FlowTemp,d.40 TFT_DK,,,,1800,,,tempsensor,,,flow temperature
+# ReturnTemp d.41 (9800): internal heating return. Missing from earlier eloBLOCK trim;
+# confirmed on HW7503 in john30/ebusd-configuration#254 (reads; often 0 if unused path).
+# expertlevel_ReturnTemp (6B00) is EXTERNAL NTC — without it HA shows -1.81;cutoff (same issue).
+r1,,ReturnTemp,d.41 Temp heating return,,,,9800,,,tempmirrorsensor,,,return temperature
 r,,OutdoorstempSensor,d.47 Temp outside,,,,7600,,,tempsensor,,,Outside temperature (uncorrected value)
 
 # ##### dia level 2 #####,,,,,,,,,,,,,
@@ -115,7 +119,9 @@ r,,HwcImpellorSwitch,DHW impellor switch,,,,5700,,,yesno,,,domestic hot water (t
 r,,WarmstartDemand,WarmstartDemand,,,,3A04,,,yesno,,,activation of warmstart
 r,,BoilerType,BoilerType_DK,,,,5E00,,,UCH,,,Boiler type of the BMU
 r,,ParamToken,ParamToken_DK,,,,6000,,,UCH,,,token for parameter management
-r,,expertlevel_ReturnTemp,ReturnTemperature_DK,,,,6B00,,,tempsensor,,,external return sensor
+# expertlevel_ReturnTemp: EXTERNAL return NTC (6B00). Without sensor → -1.81;cutoff in HA
+# (john30/ebusd-configuration#254, ebusd#1384). Use ReturnTemp d.41 instead. Do not poll.
+#r,,expertlevel_ReturnTemp,ReturnTemperature_DK,,,,6B00,,,tempsensor,,,external return sensor
 r,,FloorHeatingContact,Floor heating contact,,,,7000,,,onoff,,,Floor heating contact
 r,,Templimiter,SD_Temperaturelimiter_DK,,,,7700,,,UCH,240=off;15=on,,feedback signal of the temperature limiter
 r,,EbusVoltage,EbusVoltage_DK,,,,7F00,,,onoff,,,feedback signal of the eBus source
